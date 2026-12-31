@@ -9,6 +9,6 @@ trait HasCountryIconTrait
 
     protected function getDefaultIcon(): string
     {
-        return FieldIcons::PHONE;
+        return FieldIcons::COUNTRY;
     }
 }

@@ -13,7 +13,7 @@ class FormFieldsAvailable extends Action
     /**
      * @param FormFieldsList $fieldsList
      */
-    public function __construct(FormFieldsList $fieldsList = null)
+    public function __construct(?FormFieldsList $fieldsList = null)
     {
         $this->fieldsList = $fieldsList ?? new FormFieldsList();
     }

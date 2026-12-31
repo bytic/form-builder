@@ -112,7 +112,7 @@ class FormFieldsDesigner
      */
     public function setRoles(?array $roles): void
     {
-        $this->roles = $roles;
+        $this->roles = $roles ?? [];
     }
 
     /**

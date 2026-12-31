@@ -9,7 +9,7 @@ use Nip\Records\AbstractModels\Record;
  * Class RecordTest
  * @package KM42\Register\Tests\Unit\Models\AbstractModel
  */
-class RecordTest extends AbstractTest
+abstract class RecordTest extends AbstractTest
 {
 //    use MockeryPHPUnitIntegration;
 

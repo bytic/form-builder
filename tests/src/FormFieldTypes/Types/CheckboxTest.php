@@ -5,15 +5,14 @@ namespace ByTIC\FormBuilder\Tests\FormFieldTypes\Types;
 use ByTIC\FormBuilder\Tests\Fixtures\Application\Models\Fields\FormField;
 use ByTIC\FormBuilder\Tests\Fixtures\Application\Models\Fields\Types\Checkbox as CheckboxType;
 use Nip_Form_Element_Checkbox as CheckboxElement;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Class CheckboxTest.
  */
 class CheckboxTest extends AbstractTypeTest
 {
-    /**
-     * @dataProvider data_init_form_input_label_decode
-     */
+    #[DataProvider('data_init_form_input_label_decode')]
     public function testInitFormInputLabelDecode($label_in, $label_out, $title)
     {
         $type = new CheckboxType();
@@ -33,7 +32,7 @@ class CheckboxTest extends AbstractTypeTest
     /**
      * @return array
      */
-    public function data_init_form_input_label_decode()
+    public static function data_init_form_input_label_decode()
     {
         return [
             [

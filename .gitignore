@@ -1,8 +1,8 @@
-.github
-
 .idea/workspace.xml
 .idea/usage.statistics.xml
 .phpunit.result.cache
+.phpunit.cache
+.github/psalm
 .php-cs-fixer.cache
 
 node_modules

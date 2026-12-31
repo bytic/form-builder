@@ -10,6 +10,7 @@ use Mockery;
 use Nip\Form\FormModel;
 use Nip_Form_Element_Select as SelectElement;
 use Nip_Form_Element_Textarea;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Class CheckboxTest.
@@ -17,11 +18,11 @@ use Nip_Form_Element_Textarea;
 class SelectElementTraitTest extends AbstractTest
 {
     /**
-     * @dataProvider data_initFormInput_render
      *
      * @param $options
      * @param $output
      */
+    #[DataProvider('data_initFormInput_render')]
     public function testInitFormInputRender($options, $output)
     {
         $type = new SelectType();
@@ -46,7 +47,7 @@ class SelectElementTraitTest extends AbstractTest
     /**
      * @return array
      */
-    public function data_initFormInput_render()
+    public static function data_initFormInput_render()
     {
         return [
             [

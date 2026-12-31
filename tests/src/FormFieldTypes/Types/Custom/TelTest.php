@@ -5,6 +5,7 @@ namespace ByTIC\FormBuilder\Tests\FormFieldTypes\Types\Custom;
 use ByTIC\FormBuilder\FormFieldTypes\Types\Custom\Tel;
 use Nip_Form;
 use Nip_Form_Element_Tel;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 class TelTest extends TestCase
@@ -25,9 +26,9 @@ class TelTest extends TestCase
     /**
      * @param $tel
      * @param $valid
-     * @dataProvider data_validate
      * @return void
      */
+    #[DataProvider('data_validate')]
     public function test_validate($tel, $valid)
     {
         $form = $this->generateNewInput();

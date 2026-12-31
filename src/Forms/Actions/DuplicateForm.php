@@ -50,7 +50,7 @@ class DuplicateForm extends Action
         }
         $form = $form ?: $this->getFormNew();
         $form->tenant_id = $this->tenant->id;
-        $form->tenant_type = $this->tenant->getManager()->getMorphName();
+        $form->tenant = $this->tenant->getManager()->getMorphName();
     }
 
     protected function duplicateFields($form = null)

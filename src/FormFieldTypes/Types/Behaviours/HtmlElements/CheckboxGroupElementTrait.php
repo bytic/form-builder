@@ -81,16 +81,19 @@ trait CheckboxGroupElementTrait
      */
     public function getItemValue($model)
     {
-        if (!isset($this->modelValues[$model->id])) {
+        // null is deprecated as an array key since PHP 8.5
+        $modelId = $model->id;
+        $modelId = $modelId === null ? '' : $modelId;
+        if (!isset($this->modelValues[$modelId])) {
             $value = parent::getItemValue($model);
             if (is_string($value)) {
 //                $this->_serialized[$model->id] = $value;
-                $value = unserialize($value);
+                $value = unserialize($value, ['allowed_classes' => false]);
             }
-            $this->modelValues[$model->id] = $value;
+            $this->modelValues[$modelId] = $value;
         }
 
-        return $this->modelValues[$model->id];
+        return $this->modelValues[$modelId];
     }
 
     /**
