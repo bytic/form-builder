@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class FormFieldsListByConsumerTest extends TestCase
 {
-    public function test_keeps_one_list_for_each_consumer()
+    public function testKeepsOneListForEachConsumer()
     {
         $list = new FormFieldsListByConsumer();
         $list->addForConsumer(new Checkbox(), 'consumer');
@@ -22,7 +22,7 @@ class FormFieldsListByConsumerTest extends TestCase
     /**
      * A list from the cache would hide changes of the field types in the configuration.
      */
-    public function test_new_instance_starts_empty()
+    public function testNewInstanceStartsEmpty()
     {
         $list = new FormFieldsListByConsumer();
         $list->addForConsumer(new Checkbox(), 'consumer');

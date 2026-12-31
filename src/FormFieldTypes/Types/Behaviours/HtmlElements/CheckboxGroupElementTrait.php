@@ -5,8 +5,6 @@ namespace ByTIC\FormBuilder\FormFieldTypes\Types\Behaviours\HtmlElements;
 use ByTIC\FormBuilder\FormFieldTypes\Icons\FieldIcons;
 use ByTIC\FormBuilder\FormFieldTypes\Types\Behaviours\AbstractTypeInterfaceTrait;
 use ByTIC\FormBuilder\FormFieldTypes\Types\Behaviours\HasElementOptions;
-use Nip_Form_Element_Abstract;
-use Nip_Form_Element_CheckboxGroup;
 use Nip_Form_Model as NipModelForm;
 
 /**
@@ -26,9 +24,7 @@ trait CheckboxGroupElementTrait
     }
 
     /**
-     * @param Nip_Form_Element_Abstract|Nip_Form_Element_CheckboxGroup $input
-     *
-     * @return mixed
+     * @param \Nip_Form_Element_Abstract|\Nip_Form_Element_CheckboxGroup $input
      */
     public function initFormInput($input)
     {
@@ -59,7 +55,6 @@ trait CheckboxGroupElementTrait
     }
 
     /**
-     * @param $form
      * @param string $requester
      *
      * @return string
@@ -74,20 +69,15 @@ trait CheckboxGroupElementTrait
         return $formValue;
     }
 
-    /**
-     * @param $model
-     *
-     * @return mixed
-     */
     public function getItemValue($model)
     {
         // null is deprecated as an array key since PHP 8.5
         $modelId = $model->id;
-        $modelId = $modelId === null ? '' : $modelId;
+        $modelId = null === $modelId ? '' : $modelId;
         if (!isset($this->modelValues[$modelId])) {
             $value = parent::getItemValue($model);
             if (is_string($value)) {
-//                $this->_serialized[$model->id] = $value;
+                //                $this->_serialized[$model->id] = $value;
                 $value = unserialize($value, ['allowed_classes' => false]);
             }
             $this->modelValues[$modelId] = $value;
@@ -97,8 +87,6 @@ trait CheckboxGroupElementTrait
     }
 
     /**
-     * @param $model
-     *
      * @return string
      */
     public function printItemValue($model)

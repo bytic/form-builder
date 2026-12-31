@@ -22,9 +22,6 @@ class Recaptcha extends AbstractType
         $this->setInputType('recaptcha');
     }
 
-    /**
-     * @return string
-     */
     protected function getDefaultIcon(): string
     {
         return FieldIcons::SHIELD;
@@ -53,7 +50,6 @@ class Recaptcha extends AbstractType
 
     public function saveToModel($form)
     {
-        return;
     }
 
     /**

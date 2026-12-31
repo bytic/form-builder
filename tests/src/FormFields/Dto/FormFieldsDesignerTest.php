@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class FormFieldsDesignerTest extends TestCase
 {
-    public function test_consumer_without_roles()
+    public function testConsumerWithoutRoles()
     {
         $designer = new FormFieldsDesigner();
         $designer->setRoles(null);

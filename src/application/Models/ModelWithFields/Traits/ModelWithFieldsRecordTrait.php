@@ -5,7 +5,6 @@ namespace ByTIC\FormBuilder\Application\Models\ModelWithFields\Traits;
 use ByTIC\Common\Records\Records;
 use ByTIC\FormBuilder\Application\Models\Fields\Traits\FormFieldsTrait;
 use ByTIC\FormBuilder\Application\Models\Fields\Traits\FormFieldTrait;
-use Exception;
 use Nip\Records\Collections\Associated as AssociatedCollection;
 use Nip\Records\Collections\Collection;
 use Nip\Records\RecordManager;
@@ -19,12 +18,12 @@ use Nip\Records\Relations\HasMany;
  */
 trait ModelWithFieldsRecordTrait
 {
-    protected $formFieldsList = null;
+    protected $formFieldsList;
 
     /**
      * @return array
      *
-     * @throws Exception
+     * @throws \Exception
      */
     public function getFormFieldsList()
     {
@@ -36,7 +35,7 @@ trait ModelWithFieldsRecordTrait
     }
 
     /**
-     * @throws Exception
+     * @throws \Exception
      */
     protected function initFormFieldsList()
     {
@@ -46,7 +45,7 @@ trait ModelWithFieldsRecordTrait
     /**
      * @return array
      *
-     * @throws Exception
+     * @throws \Exception
      */
     protected function generateFormFieldsList()
     {
@@ -73,7 +72,7 @@ trait ModelWithFieldsRecordTrait
     /**
      * @return AssociatedCollection|FormFieldTrait[]
      *
-     * @throws Exception
+     * @throws \Exception
      */
     public function getFormFields()
     {
@@ -92,7 +91,7 @@ trait ModelWithFieldsRecordTrait
     /**
      * @return Collection
      *
-     * @throws Exception
+     * @throws \Exception
      */
     protected function initDefaultFormFields()
     {
@@ -108,7 +107,7 @@ trait ModelWithFieldsRecordTrait
      *
      * @return AssociatedCollection|Collection
      *
-     * @throws Exception
+     * @throws \Exception
      */
     protected function checkHasFieldsTypes($types)
     {
@@ -126,14 +125,15 @@ trait ModelWithFieldsRecordTrait
             }
             $fields->add($field);
         }
-//        $fieldsRelation->setResults($fields);
+
+        //        $fieldsRelation->setResults($fields);
         return $fields;
     }
 
     /**
      * @return FormFieldsTrait|RecordManager
      *
-     * @throws Exception
+     * @throws \Exception
      */
     protected function getFormFieldsManager()
     {
