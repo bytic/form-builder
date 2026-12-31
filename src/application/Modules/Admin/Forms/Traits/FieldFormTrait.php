@@ -151,7 +151,7 @@ trait FieldFormTrait
     {
         parent::saveToModel();
 
-        if ($this->hasFilterFlags()) {
+        if ($this->hasListingFlags()) {
             $this->getModel()->listing = implode(',', $this->getElement('listing')->getValue());
         }
         if ($this->hasFilterFlags()) {

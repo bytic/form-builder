@@ -12,9 +12,9 @@
     "production": "yarn encore prod"
   },
   "dependencies": {
-    "intl-tel-input": "^24.7.0"
+    "intl-tel-input": "^24.7.0 || ^25.0.0 || ^26.0.0 || ^27.0.0 || ^28.0.0 || ^29.0.0"
   },
   "devDependencies": {
-    "jgrowl": "^1.4"
+    "jgrowl": "^1.6.0"
   }
 }

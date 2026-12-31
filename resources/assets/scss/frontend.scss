@@ -1,1 +1,2 @@
-@import "~intl-tel-input/build/css/intlTelInput.css";
+// url() keeps this a plain CSS import, so that the paths of the flag images stay right.
+@import url("~intl-tel-input/styles");

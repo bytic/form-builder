@@ -12,16 +12,11 @@ use ByTIC\FormBuilder\FormFieldTypes\Types\Custom\Select;
 use ByTIC\FormBuilder\FormFieldTypes\Types\Custom\Text;
 use ByTIC\FormBuilder\FormFieldTypes\Types\Custom\Textarea;
 use ByTIC\FormBuilder\FormFieldTypes\Types\Custom\Timeselect;
-use ByTIC\FormBuilder\Forms\Actions\FormGenerateForConsumer;
 use Nip\Records\AbstractModels\Record;
 use Nip\Records\Collections\Collection;
 
-/**
- *
- */
 class FormFieldsDesigner
 {
-
     public const ROLE_DEFAULT = 'default';
     public const ROLE_CUSTOM = 'custom';
 
@@ -43,7 +38,7 @@ class FormFieldsDesigner
     /**
      * @var Collection|null
      */
-    protected $existingAll = null;
+    protected $existingAll;
 
     /**
      * @var FormFieldsList[]
@@ -65,12 +60,11 @@ class FormFieldsDesigner
     }
 
     /**
-     * @param $role
      * @return array|mixed
      */
     public function getExisting($role = null)
     {
-        if ($role == null) {
+        if (null == $role) {
             return $this->existing;
         }
 
@@ -99,24 +93,17 @@ class FormFieldsDesigner
         return $this;
     }
 
-    /**
-     * @return array
-     */
     public function getRoles(): array
     {
         return is_array($this->roles) && count($this->roles) ? $this->roles : [self::ROLE_DEFAULT];
     }
 
-    /**
-     * @param array $roles
-     */
     public function setRoles(?array $roles): void
     {
-        $this->roles = $roles;
+        $this->roles = $roles ?? [];
     }
 
     /**
-     * @param $role
      * @return $this
      */
     public function addRole($role): self
@@ -140,8 +127,6 @@ class FormFieldsDesigner
 
     /**
      * @param Record|FormsField $field
-     * @param $role
-     * @return void
      */
     public function addExisting(Record $field, $role = null): void
     {
@@ -157,7 +142,6 @@ class FormFieldsDesigner
         $this->existing[$role]->add($field);
         $this->existingAll->add($field);
     }
-
 
     protected function guardExisting($role = null)
     {
@@ -175,6 +159,7 @@ class FormFieldsDesigner
     public function addImportLink($link): static
     {
         $this->importLinks[] = $link;
+
         return $this;
     }
 }

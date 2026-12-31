@@ -10,18 +10,15 @@ class FormFieldsAvailable extends Action
 {
     protected FormFieldsList $fieldsList;
 
-    /**
-     * @param FormFieldsList $fieldsList
-     */
-    public function __construct(FormFieldsList $fieldsList = null)
+    public function __construct(?FormFieldsList $fieldsList = null)
     {
         $this->fieldsList = $fieldsList ?? new FormFieldsList();
     }
 
-
     public function handle(): FormFieldsAvailable
     {
         $this->findFieldTypes();
+
         return $this;
     }
 

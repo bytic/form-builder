@@ -3,7 +3,11 @@
   "description": "Form builder module for bytic library",
   "license": "MIT",
   "type": "library",
-  "keywords": [],
+  "keywords": [
+    "bytic",
+    "form",
+    "form-builder"
+  ],
   "authors": [
     {
       "name": "Gabriel Solomon",
@@ -12,20 +16,30 @@
   ],
   "homepage": "https://github.com/ByTIC/form-builder",
   "require": {
+    "php": "^8.1",
+    "bytic/actions": "^1.0|^2.0|dev-main",
+    "bytic/cache": "^1.0|^2.0",
+    "bytic/collections": "^1.0|^2.0",
+    "bytic/config": "^1.0|^2.0",
+    "bytic/data-objects": "^1.0|^2.0",
     "bytic/form": "^1.0|^2.0",
     "bytic/models-smart-properties": "^1.0|^2.0",
+    "bytic/orm": "^1.0|^2.0",
     "bytic/orm-behaviors": "^1.0|^2.0",
-    "bytic/cache": "^1.0|^2.0",
     "bytic/orm-filters": "^1.0|^2.0",
     "bytic/package-base": "^1.0|^2.0",
     "bytic/translation": "^1.0|^2.0",
-    "bytic/actions": "^1.0|^2.0|dev-main",
-    "giggsey/libphonenumber-for-php": "^8.13"
+    "bytic/utility": "^1.0|^2.0",
+    "bytic/view": "^1.0|^2.0",
+    "giggsey/libphonenumber-for-php": "^8.13|^9.0"
   },
   "require-dev": {
     "bytic/common": "^1.0|^2.0",
-    "bytic/google-recaptcha": "^1.0|^2.0",
+    "bytic/omni-captcha": "^1.0",
     "bytic/phpqatools": "^1.0"
+  },
+  "suggest": {
+    "bytic/omni-captcha": "Needed for the captcha field (reCAPTCHA, reCAPTCHA Enterprise or Cloudflare Turnstile)"
   },
   "minimum-stability": "dev",
   "prefer-stable": true,

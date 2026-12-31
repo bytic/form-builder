@@ -11,7 +11,7 @@ class DuplicateForm extends Action
 
     protected $formNew;
 
-    protected $tenant = null;
+    protected $tenant;
 
     protected $consumers = [];
 
@@ -28,7 +28,7 @@ class DuplicateForm extends Action
 
     protected function getFormNew()
     {
-        if ($this->formNew === null) {
+        if (null === $this->formNew) {
             $this->formNew = $this->duplicateForm();
         }
 
@@ -50,7 +50,7 @@ class DuplicateForm extends Action
         }
         $form = $form ?: $this->getFormNew();
         $form->tenant_id = $this->tenant->id;
-        $form->tenant_type = $this->tenant->getManager()->getMorphName();
+        $form->tenant = $this->tenant->getManager()->getMorphName();
     }
 
     protected function duplicateFields($form = null)
@@ -76,7 +76,6 @@ class DuplicateForm extends Action
     }
 
     /**
-     * @param $tenant
      * @return $this
      */
     public function withTenant($tenant): static

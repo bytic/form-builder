@@ -6,12 +6,11 @@ use ByTIC\FormBuilder\Tests\AbstractTest;
 use Nip\Records\AbstractModels\Record;
 
 /**
- * Class RecordTest
- * @package KM42\Register\Tests\Unit\Models\AbstractModel
+ * Class RecordTest.
  */
-class RecordTest extends AbstractTest
+abstract class RecordTest extends AbstractTest
 {
-//    use MockeryPHPUnitIntegration;
+    //    use MockeryPHPUnitIntegration;
 
     /**
      * @var Record
@@ -20,6 +19,6 @@ class RecordTest extends AbstractTest
 
     protected function registerDatabase()
     {
-//        app();
+        //        app();
     }
 }
